@@ -1,0 +1,2094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Out & Back — Official Rulebook</title>
+
+    <!--
+    ╔══════════════════════════════════════════════════════════════╗
+    ║             OUT & BACK — INTERACTIVE RULEBOOK                ║
+    ╠══════════════════════════════════════════════════════════════╣
+    ║  HOW TO EDIT THIS FILE                                       ║
+    ║                                                              ║
+    ║  Every editable section is marked with a comment like:       ║
+    ║    ═══ SECTION: Objective — edit below ═══                   ║
+    ║                                                              ║
+    ║  To update rule text:  edit the <p> or <li> tags             ║
+    ║  To add a step:        copy any <div class="step"> block     ║
+    ║  To add an FAQ entry:  copy any <div class="faq-item"> block ║
+    ║  To swap a card image: change the src="Cards_Final/???.png"  ║
+    ║                                                              ║
+    ║  Card images live in the Cards_Final/ folder.                ║
+    ╚══════════════════════════════════════════════════════════════╝
+    -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* ── RESET & VARIABLES ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --orange:       #D4721A;
+            --orange-dark:  #5C2008;
+            --orange-deep:  #3A1205;
+            --amber:        #E89218;
+            --teal:         #1B4952;
+            --teal-dark:    #0D2B32;
+            --green:        #2A7A38;
+            --red:          #B02828;
+            --yellow:       #D4A010;
+            --cream:        #F5EDD8;
+            --dark:         #0E0804;
+            --warm-dark:    #1A1008;
+            --text:         #1A1208;
+            --muted:        #66605A;
+            --sidebar-w:    250px;
+            --radius:       10px;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Barlow', sans-serif;
+            color: var(--text);
+            background: var(--dark);
+        }
+
+        /* ── SIDEBAR ── */
+        #sidebar {
+            position: fixed;
+            left: 0; top: 0;
+            width: var(--sidebar-w);
+            height: 100vh;
+            background: var(--dark);
+            border-right: 1px solid rgba(255,255,255,0.07);
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+            overflow-y: auto;
+            padding-bottom: 32px;
+        }
+
+        .sidebar-header {
+            padding: 24px 22px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            text-align: center;
+        }
+
+        .sidebar-logo {
+            width: 110px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .sidebar-tagline {
+            margin-top: 10px;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.25);
+        }
+
+        .nav-label {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.2);
+            padding: 20px 22px 7px;
+            display: block;
+        }
+
+        .nav-links { list-style: none; }
+
+        .nav-links a {
+            display: block;
+            padding: 8px 22px;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.45);
+            text-decoration: none;
+            border-left: 3px solid transparent;
+            transition: all 0.18s;
+        }
+
+        .nav-links a:hover {
+            color: rgba(255,255,255,0.85);
+            background: rgba(255,255,255,0.03);
+            border-left-color: var(--orange);
+        }
+
+        .nav-links a.active {
+            color: var(--amber);
+            border-left-color: var(--orange);
+            background: rgba(212,114,26,0.08);
+            font-weight: 700;
+        }
+
+        /* scrollbar */
+        #sidebar::-webkit-scrollbar { width: 3px; }
+        #sidebar::-webkit-scrollbar-track { background: transparent; }
+        #sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 2px; }
+
+        /* ── MOBILE MENU ── */
+        #mob-btn {
+            display: none;
+            position: fixed;
+            top: 14px; left: 14px;
+            z-index: 200;
+            width: 44px; height: 44px;
+            background: rgba(14,8,4,0.92);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 7px;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(8px);
+        }
+
+        #mob-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.65);
+            z-index: 99;
+        }
+
+        /* ── MAIN CONTENT ── */
+        #content { margin-left: var(--sidebar-w); }
+
+        /* ── SECTIONS ── */
+        .rule-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 80px 64px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Subtle diagonal texture — evokes the card back brushstrokes */
+        .rule-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                -55deg,
+                rgba(255,255,255,0.018) 0,
+                rgba(255,255,255,0.018) 1px,
+                transparent 1px,
+                transparent 10px
+            );
+            pointer-events: none;
+        }
+
+        /* ── STATE-INSPIRED SECTION BACKGROUNDS ── */
+        /* Each hue references an Australian state card header colour */
+
+        /* VIC — deep ocean teal */
+        .bg-vic   { background: linear-gradient(160deg, #071C22 0%, #0D2B32 65%, #091E26 100%); }
+
+        /* NSW — deep navy-slate */
+        .bg-nsw   { background: linear-gradient(160deg, #080E18 0%, #0C1828 65%, #081420 100%); }
+
+        /* QLD — deep jungle-emerald */
+        .bg-qld   { background: linear-gradient(160deg, #061A14 0%, #0A201A 65%, #081C16 100%); }
+
+        /* TAS — deep lavender-charcoal (from Hobart card header) */
+        .bg-tas   { background: linear-gradient(160deg, #0E0C1A 0%, #141228 65%, #100E20 100%); }
+
+        /* WA — deep dusty rose-charcoal (from Perth card header) */
+        .bg-wa    { background: linear-gradient(160deg, #140810 0%, #1C1018 65%, #16080E 100%); }
+
+        /* NT — deep amber-charcoal (outback/card-back warmth) */
+        .bg-nt    { background: linear-gradient(160deg, #180C04 0%, #241408 65%, #1C1006 100%); }
+
+        /* Card-back orange — rich burnt amber */
+        .bg-back  { background: linear-gradient(160deg, #240E04 0%, #3A1A08 65%, #2E1406 100%); }
+
+        /* Legacy aliases — keep for any missed references */
+        .bg-teal   { background: linear-gradient(160deg, #071C22 0%, #0D2B32 65%, #091E26 100%); }
+        .bg-dark   { background: linear-gradient(160deg, #180C04 0%, #241408 65%, #1C1006 100%); }
+        .bg-orange { background: linear-gradient(160deg, #240E04 0%, #3A1A08 65%, #2E1406 100%); }
+
+        .section-inner {
+            display: flex;
+            align-items: center;
+            gap: 52px;
+            position: relative;
+            z-index: 1;
+            width: 100%;
+        }
+
+        /* ── CARD-STYLE CONTENT PANELS ── */
+        /* Each panel mimics the physical card layout */
+        .card-panel {
+            flex: 0 0 auto;
+            width: 100%;
+            max-width: 640px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 32px 80px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.06);
+        }
+
+        .cp-header {
+            padding: 16px 30px 18px;
+            background: var(--teal);
+        }
+        .cp-header.orange  { background: var(--orange); }
+        .cp-header.green   { background: var(--green); }
+        .cp-header.red     { background: var(--red); }
+        .cp-header.amber   { background: var(--yellow); }
+        .cp-header.dark    { background: #1A1208; }
+
+        .cp-label {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 4px;
+        }
+
+        .cp-title {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 36px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: #fff;
+            letter-spacing: 0.5px;
+            line-height: 1;
+        }
+
+        .cp-body {
+            background: #fff;
+            padding: 30px 32px 34px;
+        }
+
+        .cp-body p {
+            font-size: 15px;
+            line-height: 1.75;
+            color: #454038;
+            margin-bottom: 13px;
+        }
+        .cp-body p:last-child { margin-bottom: 0; }
+
+        .cp-body h3 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 18px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text);
+            margin: 24px 0 8px;
+        }
+
+        .cp-body ul, .cp-body ol {
+            margin: 8px 0 12px 20px;
+            font-size: 15px;
+            line-height: 1.72;
+            color: #454038;
+        }
+
+        .cp-body li { margin-bottom: 6px; }
+
+        /* ── HIGHLIGHT / CALLOUT ── */
+        .callout {
+            background: var(--cream);
+            border-left: 4px solid var(--orange);
+            border-radius: 0 7px 7px 0;
+            padding: 12px 16px;
+            margin: 14px 0;
+            font-size: 14.5px;
+            line-height: 1.65;
+            color: #504840;
+        }
+        .callout strong { color: var(--text); }
+
+        /* ── GOLDEN RULE BOX ── */
+        .golden-rule {
+            background: var(--text);
+            color: #fff;
+            border-radius: 8px;
+            padding: 16px 22px;
+            margin: 8px 0 20px;
+            text-align: center;
+        }
+        .golden-rule .gr-main {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--amber);
+        }
+        .golden-rule .gr-sub {
+            display: block;
+            margin-top: 6px;
+            font-size: 13.5px;
+            color: rgba(255,255,255,0.7);
+            line-height: 1.5;
+        }
+
+        /* ── STEPS ── */
+        .steps { margin: 14px 0; }
+        .step {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        .step-num {
+            flex-shrink: 0;
+            width: 30px; height: 30px;
+            background: var(--orange);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 800;
+            font-size: 15px;
+            margin-top: 1px;
+        }
+        .step-body { flex: 1; }
+        .step-body strong {
+            display: block;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            color: var(--text);
+            margin-bottom: 2px;
+        }
+        .step-body p { margin-bottom: 0; font-size: 14px; }
+
+        /* ── CARD TYPE TABS ── */
+        .card-tabs {
+            display: flex;
+            border-bottom: 2px solid #e8e3dc;
+            margin: 18px -32px 0;
+            padding: 0 32px;
+        }
+        .ctab {
+            padding: 10px 16px;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            color: #bbb;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+            transition: all 0.18s;
+        }
+        .ctab:hover { color: #666; }
+        .ctab.active { color: var(--text); border-bottom-color: var(--orange); }
+        .ctab-content { display: none; padding: 22px 0 2px; }
+        .ctab-content.active { display: block; }
+
+        /* ── BONUS CATEGORY GRID ── */
+        .bonus-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 14px 0;
+        }
+        .bonus-tile {
+            background: var(--cream);
+            border-radius: 7px;
+            padding: 12px 14px;
+            border: 1px solid rgba(212,114,26,0.15);
+        }
+        .bonus-tile .bt-name {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #7A4808;
+            margin-bottom: 4px;
+        }
+        .bonus-tile p { font-size: 13px; color: #666; margin: 0; line-height: 1.45; }
+
+        /* ── TRIP BONUS DISPLAY CARDS ── */
+        .trip-bonus {
+            background: var(--text);
+            border-radius: 9px;
+            padding: 18px 22px;
+            margin: 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+        .tb-pts {
+            flex-shrink: 0;
+            width: 58px; height: 58px;
+            background: var(--orange);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-family: 'Barlow Condensed', sans-serif;
+        }
+        .tb-pts .pts-num { font-size: 26px; font-weight: 800; line-height: 1; }
+        .tb-pts .pts-label { font-size: 9px; font-weight: 600; letter-spacing: 1px; opacity: 0.8; }
+        .tb-info .tb-name {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 18px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: #fff;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+        .tb-info p { font-size: 13.5px; color: rgba(255,255,255,0.65); line-height: 1.55; margin: 0; }
+
+        /* ── FAQ ── */
+        .faq-list { margin-top: 18px; }
+        .faq-item { border-bottom: 1px solid #e8e3dc; }
+        .faq-item:last-child { border-bottom: none; }
+        .faq-q {
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: none;
+            padding: 14px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+        .faq-q-text {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            color: var(--text);
+            text-align: left;
+            line-height: 1.3;
+        }
+        .faq-icon {
+            flex-shrink: 0;
+            width: 22px; height: 22px;
+            border-radius: 50%;
+            border: 2px solid var(--orange);
+            color: var(--orange);
+            font-size: 16px;
+            line-height: 19px;
+            text-align: center;
+            font-weight: 400;
+            transition: transform 0.22s, background 0.18s, color 0.18s;
+        }
+        .faq-item.open .faq-icon {
+            transform: rotate(45deg);
+            background: var(--orange);
+            color: white;
+        }
+        .faq-a {
+            display: none;
+            padding: 0 0 14px;
+            font-size: 14.5px;
+            line-height: 1.7;
+            color: #5A534A;
+        }
+        .faq-item.open .faq-a { display: block; }
+
+        /* ── CARD PROP IMAGES ── */
+        .card-props {
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            position: relative;
+        }
+        .card-prop {
+            width: 155px;
+            border-radius: 8px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+            display: block;
+        }
+        .card-prop.tilt-r { transform: rotate(4deg); }
+        .card-prop.tilt-l { transform: rotate(-3deg); }
+        .card-prop.tilt-n { transform: rotate(0deg); }
+
+        /* Stacked layout for 2-3 cards */
+        .card-stack {
+            position: relative;
+            width: 155px;
+            height: 220px;
+        }
+        .card-stack .card-prop {
+            position: absolute;
+            width: 140px;
+        }
+        .card-stack .card-prop:nth-child(1) { left: 20px; top: 0; transform: rotate(-4deg); z-index: 1; }
+        .card-stack .card-prop:nth-child(2) { left: 0;   top: 12px; transform: rotate(2deg);  z-index: 2; }
+        .card-stack .card-prop:nth-child(3) { left: 15px; top: 24px; transform: rotate(-1deg); z-index: 3; }
+
+        /* ── HERO 3-CARD LAYOUT ── */
+        .hero-cards {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .hero-card-back {
+            width: 175px;
+            border-radius: 12px;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.75), 0 0 0 1px rgba(255,255,255,0.1);
+            display: block;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-flank {
+            width: 128px;
+            border-radius: 9px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.65);
+            display: block;
+            position: relative;
+            z-index: 1;
+            opacity: 0.82;
+            transition: opacity 0.3s, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .hero-flank:hover { opacity: 1; }
+        .hero-flank.left  {
+            transform: rotate(-9deg) translateX(22px) translateY(18px);
+        }
+        .hero-flank.left:hover  { transform: rotate(-4deg) translateX(22px) translateY(8px); }
+        .hero-flank.right {
+            transform: rotate(9deg) translateX(-22px) translateY(18px);
+        }
+        .hero-flank.right:hover { transform: rotate(4deg) translateX(-22px) translateY(8px); }
+
+        /* ── FOOTER ── */
+        #footer {
+            background: #040200;
+            padding: 60px 40px 52px;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.07);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .footer-logo {
+            width: 72px;
+            opacity: 0.55;
+            transition: opacity 0.25s;
+        }
+        .footer-logo:hover { opacity: 0.9; }
+
+        .footer-divider {
+            width: 40px;
+            height: 1px;
+            background: rgba(255,255,255,0.12);
+            margin: 4px 0;
+        }
+
+        .footer-line {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.2);
+        }
+
+        /* ── HERO ── */
+        #hero {
+            min-height: 100vh;
+            background: linear-gradient(160deg, #2A1005 0%, #5C2A08 40%, #8C4A14 70%, #D47820 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Card-back texture overlay */
+        #hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                repeating-linear-gradient(-55deg, rgba(0,0,0,0.06) 0, rgba(0,0,0,0.06) 1px, transparent 1px, transparent 12px),
+                repeating-linear-gradient(35deg, rgba(255,255,255,0.03) 0, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 18px);
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 0;
+        }
+
+        .hero-card-back {
+            width: 220px;
+            border-radius: 14px;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.1);
+            display: block;
+            margin-bottom: 36px;
+        }
+
+        .hero-title {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 10px;
+        }
+
+        .hero-subtitle {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 18px;
+        }
+
+        .hero-meta {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.45);
+            margin-bottom: 36px;
+        }
+        .hero-meta .dot { color: var(--orange); }
+
+        .hero-scroll {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: rgba(255,255,255,0.35);
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            animation: nudge 2.5s ease-in-out infinite;
+        }
+        .hero-scroll svg { opacity: 0.4; }
+
+        @keyframes nudge {
+            0%, 100% { transform: translateY(0); }
+            50%       { transform: translateY(8px); }
+        }
+
+        /* ── SCROLL PROGRESS BAR ── */
+        #progress-bar {
+            position: fixed;
+            top: 0;
+            left: var(--sidebar-w);
+            right: 0;
+            height: 3px;
+            background: rgba(255,255,255,0.06);
+            z-index: 500;
+            pointer-events: none;
+        }
+        #progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--orange), var(--amber));
+            transition: width 0.08s linear;
+            border-radius: 0 2px 2px 0;
+        }
+
+        /* ── ENTRANCE ANIMATIONS ── */
+        .card-panel {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                        transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .card-props {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.15s,
+                        transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.15s;
+        }
+        .card-panel.visible  { opacity: 1; transform: translateY(0); }
+        .card-props.visible  { opacity: 1; transform: translateY(0); }
+
+        /* ── CARD PROP HOVER ── */
+        .card-prop {
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        box-shadow 0.3s ease;
+        }
+        .card-prop:hover {
+            transform: translateY(-10px) rotate(0deg) scale(1.06) !important;
+            box-shadow: 0 36px 80px rgba(0,0,0,0.75);
+            position: relative;
+            z-index: 10;
+        }
+
+        /* ── FAQ SMOOTH ANIMATION ── */
+        .faq-a {
+            display: block !important;
+            max-height: 0;
+            overflow: hidden;
+            padding-bottom: 0;
+            opacity: 0;
+            transition: max-height 0.38s cubic-bezier(0.4, 0, 0.2, 1),
+                        opacity 0.3s ease 0.05s,
+                        padding-bottom 0.3s ease;
+        }
+        .faq-item.open .faq-a {
+            max-height: 400px;
+            opacity: 1;
+            padding-bottom: 14px;
+        }
+
+        /* ── TAB TRANSITION ── */
+        .ctab-content {
+            animation: none;
+        }
+        .ctab-content.fade-in {
+            animation: tabIn 0.22s ease forwards;
+        }
+        @keyframes tabIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ── SECTION WATERMARK NUMBERS ── */
+        .rule-section[data-sn]::after {
+            content: attr(data-sn);
+            position: absolute;
+            right: 48px;
+            bottom: 24px;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 140px;
+            font-weight: 800;
+            color: rgba(255,255,255,0.04);
+            line-height: 1;
+            pointer-events: none;
+            letter-spacing: -6px;
+            user-select: none;
+        }
+
+        /* ── PILE DIAGRAM (Draw Pile + Past Pile visual) ── */
+        .piles-diagram {
+            display: flex;
+            gap: 40px;
+            align-items: flex-end;
+            justify-content: center;
+            margin: 24px 0 8px;
+        }
+        .pile-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        .pile-stack {
+            position: relative;
+            width: 108px;
+            height: 168px;
+        }
+        .ps-card {
+            position: absolute;
+            width: 100px;
+            border-radius: 7px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.55);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        /* Bottom two cards — face-down, slightly offset to show depth */
+        .ps-bot2 { bottom: 0;  left: 8px;  transform: rotate(-2.5deg); }
+        .ps-bot1 { bottom: 6px; left: 4px; transform: rotate(-0.8deg); }
+        /* Top card */
+        .ps-top  { bottom: 12px; left: 0px; transform: rotate(1.2deg); }
+        /* Hover lift on the whole group */
+        .pile-group:hover .ps-top  { transform: rotate(1.2deg) translateY(-6px); box-shadow: 0 18px 40px rgba(0,0,0,0.7); }
+        .pile-group:hover .ps-bot1 { transform: rotate(-0.8deg) translateY(-2px); }
+
+        .pile-label {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text);
+        }
+        .pile-desc {
+            font-size: 11px;
+            color: var(--muted);
+            text-align: center;
+            max-width: 110px;
+            line-height: 1.4;
+        }
+        .pile-divider {
+            align-self: center;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            color: rgba(26,18,8,0.15);
+            padding-bottom: 40px;
+        }
+
+        /* ── TRIP FAN (Banking a Trip worked example) ── */
+        .trip-fan-wrap { margin: 24px 0 4px; overflow-x: auto; padding-bottom: 2px; }
+        .trip-fan {
+            position: relative;
+            height: 164px;
+            min-width: 330px;
+            display: inline-block;
+        }
+        .tfc {
+            position: absolute;
+            top: 0;
+            transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1);
+        }
+        .tfc:hover { transform: translateY(-10px) !important; z-index: 20 !important; }
+        .tfc img {
+            width: 100px;
+            border-radius: 7px;
+            box-shadow: -3px 3px 14px rgba(0,0,0,0.45), 2px 0 6px rgba(0,0,0,0.25);
+            display: block;
+        }
+        .tfc-label {
+            position: absolute;
+            bottom: -22px;
+            left: 0; right: 0;
+            text-align: center;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--muted);
+            white-space: nowrap;
+        }
+        .tfc-label .tv { color: var(--orange); font-size: 13px; font-weight: 800; }
+        .tfc-label .tb { color: #2A7A38; font-weight: 800; }
+        .trip-score-total {
+            margin-top: 32px;
+            padding: 12px 16px 10px;
+            background: linear-gradient(135deg, rgba(212,114,26,0.12) 0%, rgba(232,146,24,0.07) 100%);
+            border-left: 3px solid var(--orange);
+            border-radius: 0 8px 8px 0;
+            font-family: 'Barlow Condensed', sans-serif;
+        }
+        .tst-line { font-size: 12px; color: var(--muted); margin-bottom: 3px; }
+        .tst-line strong { color: var(--text); }
+        .tst-bonus { color: #2A7A38; font-weight: 700; }
+        .tst-grand {
+            margin-top: 6px;
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--orange);
+            letter-spacing: -0.5px;
+        }
+        .tst-grand span { font-size: 13px; font-weight: 400; color: var(--muted); margin-left: 6px; }
+
+        /* ── TABLE DIAGRAM (Setup bird's-eye) ── */
+        .table-diagram {
+            width: 100%;
+            max-width: 680px;
+            display: block;
+            margin: 20px auto 6px;
+            overflow: visible;
+        }
+        .td-label {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            fill: rgba(255,255,255,0.5);
+        }
+        .td-plabel {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            fill: rgba(255,255,255,0.7);
+        }
+        .td-sublabel {
+            font-family: 'Barlow', sans-serif;
+            font-size: 8px;
+            fill: rgba(255,255,255,0.3);
+        }
+        .td-legend-text {
+            font-family: 'Barlow', sans-serif;
+            font-size: 9px;
+            fill: rgba(255,255,255,0.4);
+        }
+
+        /* ── MULTI-CARD PROPS (Bonus / Event tabs) ── */
+        .card-prop-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            width: 210px;
+        }
+        .card-prop-grid img {
+            width: 100%;
+            border-radius: 7px;
+            box-shadow: 0 5px 16px rgba(0,0,0,0.5);
+            transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+        }
+        .card-prop-grid img:nth-child(1) { transform: rotate(-3deg); }
+        .card-prop-grid img:nth-child(2) { transform: rotate(2deg); }
+        .card-prop-grid img:nth-child(3) { transform: rotate(2deg); }
+        .card-prop-grid img:nth-child(4) { transform: rotate(-2deg); }
+        .card-prop-grid img:hover { transform: scale(1.07) rotate(0deg) translateY(-4px) !important; }
+
+        .card-prop-fan3 {
+            position: relative;
+            width: 155px;
+            height: 260px;
+        }
+        .card-prop-fan3 img {
+            position: absolute;
+            width: 135px;
+            border-radius: 7px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.5);
+            transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+        }
+        .card-prop-fan3 img:nth-child(1) { top: 0;   left: 18px; transform: rotate(-7deg); z-index: 1; }
+        .card-prop-fan3 img:nth-child(2) { top: 16px; left: 9px; transform: rotate(0deg);  z-index: 2; }
+        .card-prop-fan3 img:nth-child(3) { top: 32px; left: 0;   transform: rotate(6deg);  z-index: 3; }
+        .card-prop-fan3 img:hover        { transform: scale(1.06) rotate(0deg) translateY(-6px) !important; z-index: 10 !important; }
+
+        /* ── HERO GLOW ── */
+        #hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 55% 45% at 50% 38%, rgba(232,146,24,0.18) 0%, transparent 65%);
+            pointer-events: none;
+        }
+
+        /* ── FIX: bg-orange is too dark — make it warm ── */
+        .bg-orange { background: #5E2208 !important; }
+
+        /* ── SECTION BG GRADIENTS — more depth than flat color ── */
+        .bg-teal   { background: linear-gradient(160deg, #0A2228 0%, #0D2B32 60%, #112E36 100%); }
+        .bg-dark   { background: linear-gradient(160deg, #0E0804 0%, #1A1008 70%, #120C06 100%); }
+        .bg-orange { background: linear-gradient(160deg, #3A1205 0%, #5E2208 60%, #4A1A06 100%) !important; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 980px) {
+            #sidebar { transform: translateX(-100%); transition: transform 0.3s ease; }
+            #sidebar.open { transform: translateX(0); }
+            #mob-overlay.visible { display: block; }
+            #mob-btn { display: flex; }
+            #content { margin-left: 0; }
+            #progress-bar { left: 0; }
+            .rule-section { padding: 60px 20px; }
+            .section-inner { flex-direction: column; align-items: flex-start; }
+            .card-props { display: none; }
+            .card-panel { max-width: 100%; }
+            .bonus-grid { grid-template-columns: 1fr; }
+            .card-tabs { margin: 18px -28px 0; padding: 0 28px; }
+            /* Entrance animations still work on mobile — just remove delay */
+            .card-props { transition-delay: 0s; }
+            /* Section watermarks too big on mobile */
+            .rule-section[data-sn]::after { font-size: 80px; right: 16px; bottom: 12px; }
+            /* Hero flanks smaller on mobile */
+            .hero-flank { width: 90px; }
+            .hero-card-back { width: 130px; }
+            /* Footer full width */
+            #footer { padding: 48px 24px 40px; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="mob-overlay"></div>
+<div id="progress-bar"><div id="progress-fill"></div></div>
+
+<!-- ═══════════════════════════════════ SIDEBAR ═══════════════════════════════════ -->
+<nav id="sidebar">
+    <div class="sidebar-header">
+        <!-- To swap the sidebar logo, change the src below -->
+        <!-- Logo 1 (black) inverted to white for the dark sidebar -->
+        <img src="1.png" alt="Out & Back" class="sidebar-logo" style="filter:invert(1)">
+        <p class="sidebar-tagline">Official Rulebook</p>
+    </div>
+    <span class="nav-label">Navigate</span>
+    <ul class="nav-links">
+        <li><a href="#hero">Overview</a></li>
+        <li><a href="#objective">Objective</a></li>
+        <li><a href="#components">Components</a></li>
+        <li><a href="#setup">Setup</a></li>
+        <li><a href="#key-concepts">Key Concepts</a></li>
+        <li><a href="#turn-structure">Turn Structure</a></li>
+        <li><a href="#playing-cards">Playing Cards</a></li>
+        <li><a href="#banking">Banking a Trip</a></li>
+        <li><a href="#trip-bonuses">Trip Bonuses</a></li>
+        <li><a href="#end-of-game">End of Game</a></li>
+        <li><a href="#adventure-mode">Adventure Mode</a></li>
+        <li><a href="#faq">FAQ</a></li>
+    </ul>
+</nav>
+
+<button id="mob-btn" aria-label="Open menu">☰</button>
+
+<!-- ═══════════════════════════════════ CONTENT ═══════════════════════════════════ -->
+<main id="content">
+
+<!-- ─────────────────── HERO ─────────────────── -->
+<section id="hero">
+    <div class="hero-inner">
+        <!-- Three-card hero: TAS (left) · card back (centre) · WA (right) -->
+        <div class="hero-cards">
+            <img src="Cards_Final/TAS02.png" alt="Hobart card" class="hero-flank left">
+            <img src="Cards_Final/000 - CARD_BACK.png" alt="Out & Back card back" class="hero-card-back">
+            <img src="Cards_Final/WAU02.png" alt="Perth card" class="hero-flank right">
+        </div>
+        <p class="hero-title">Official Rulebook</p>
+        <p class="hero-subtitle">A Game of Australian Road Trips</p>
+        <div class="hero-meta">
+            <span>2–4 Players</span>
+            <span class="dot">·</span>
+            <span>45–60 Minutes</span>
+            <span class="dot">·</span>
+            <span>Ages 10+</span>
+        </div>
+        <a href="#objective" class="hero-scroll">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="white" stroke-width="1.5">
+                <path d="M3 6l5 5 5-5"/>
+            </svg>
+            Scroll to begin
+        </a>
+    </div>
+</section>
+
+
+<!-- ─────────────────── SECTION: OBJECTIVE — edit below ─────────────────── -->
+<section id="objective" class="rule-section bg-vic" data-sn="01">
+    <div class="section-inner">
+        <div class="card-panel">
+            <div class="cp-header">
+                <p class="cp-label">The Goal</p>
+                <p class="cp-title">Objective</p>
+            </div>
+            <div class="cp-body">
+                <p>Score the most points by creating and banking trips made up of location cards from different Australian states. Trips score more when they include rare locations, bonuses, and special combinations — but only if you make it home safely.</p>
+                <p>The game ends when the draw pile runs out, representing the end of a year of travelling.</p>
+                <div class="callout">
+                    <strong>Win condition:</strong> The player with the highest total score from all their banked trips wins the game.
+                </div>
+                <p>Push your luck by staying out longer to unlock bigger bonuses — or bank early and keep your points safe. The tension between <em>Out</em> and <em>Back</em> is the heart of the game.</p>
+            </div>
+        </div>
+        <div class="card-props">
+            <img src="Cards_Final/VIC02.png" alt="Melbourne card" class="card-prop tilt-r">
+            <img src="Cards_Final/NSW02.png" alt="Sydney Harbour card" class="card-prop tilt-l">
+        </div>
+    </div>
+</section>
+
+
+<!-- ─────────────────── SECTION: COMPONENTS — edit below ─────────────────── -->
+<section id="components" class="rule-section bg-nt" data-sn="02">
+    <div class="section-inner">
+        <div class="card-panel">
+            <div class="cp-header orange">
+                <p class="cp-label">What's In The Box</p>
+                <p class="cp-title">Components</p>
+            </div>
+            <div class="cp-body">
+                <p>Out &amp; Back uses a single shuffled deck made up of four card types. Everything you need is printed on the cards themselves.</p>
+
+                <h3>Location Cards <span style="color:#bbb;font-size:13px;font-weight:400;font-family:'Barlow',sans-serif;text-transform:none">(55)</span></h3>
+                <p>Iconic places across Australia's states — VIC, NSW, QLD, WA, TAS, NT, and ACT. Each card shows the location name, its state, a point value, any special effect, and bonus category icons.</p>
+
+                <h3>Bonus Cards <span style="color:#bbb;font-size:13px;font-weight:400;font-family:'Barlow',sans-serif;text-transform:none">(12)</span></h3>
+                <p>Powerful score multipliers tied to specific location categories. Play one on a matching location to double its value when the trip is banked.</p>
+
+                <h3>Event Cards <span style="color:#bbb;font-size:13px;font-weight:400;font-family:'Barlow',sans-serif;text-transform:none">(26)</span></h3>
+                <p>One-off effects that enhance or disrupt active trips — yours or your opponents'. Good Luck and Bad Luck events keep every turn interesting.</p>
+
+                <h3>Investment Cards <span style="color:#bbb;font-size:13px;font-weight:400;font-family:'Barlow',sans-serif;text-transform:none">(12)</span></h3>
+                <p>Adventure Mode only. Remove these before standard play.</p>
+
+                <div class="callout">
+                    <strong>Also needed:</strong> Pen and paper to record cumulative scores across trips.
+                </div>
+            </div>
+        </div>
+        <div class="card-props">
+            <div class="card-stack">
+                <img src="Cards_Final/EVN01.png" alt="Event card" class="card-prop">
+                <img src="Cards_Final/EPL01.png" alt="Bonus card" class="card-prop">
+                <img src="Cards_Final/QLD02.png" alt="Location card" class="card-prop">
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ─────────────────── SECTION: SETUP — edit below ─────────────────── -->
+<section id="setup" class="rule-section bg-nsw" data-sn="03">
+    <div class="section-inner">
+        <div class="card-panel">
+            <div class="cp-header orange">
+                <p class="cp-label">Before You Play</p>
+                <p class="cp-title">Setup</p>
+            </div>
+            <div class="cp-body">
+                <div class="steps">
+                    <!-- To add a step: copy one of these <div class="step"> blocks -->
+                    <div class="step">
+                        <div class="step-num">1</div>
+                        <div class="step-body">
+                            <strong>Remove Investment Cards</strong>
+                            <p>Set aside the 12 Investment Cards — these are only used in Adventure Mode.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">2</div>
+                        <div class="step-body">
+                            <strong>Shuffle the Deck</strong>
+                            <p>Shuffle all remaining cards into a single face-down draw pile in the centre of the table.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">3</div>
+                        <div class="step-body">
+                            <strong>Deal Opening Hands</strong>
+                            <p>Each player draws 5 cards to form their starting hand.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">4</div>
+                        <div class="step-body">
+                            <strong>Prepare the Past Pile</strong>
+                            <p>Leave space beside the draw pile for a shared face-up Past pile. Only the top card is visible.</p>
+                        </div>
+                    </div>
+
+                    <!-- ─── TABLE DIAGRAM — bird's-eye view of a 4-player game ─── -->
+                    <svg class="table-diagram" viewBox="0 0 760 490" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bird's-eye view of a 4-player Out and Back game setup">
+                        <defs>
+                            <!-- Card-back diagonal hatch pattern -->
+                            <pattern id="cbHatch" x="0" y="0" width="7" height="7" patternUnits="userSpaceOnUse">
+                                <line x1="0" y1="7" x2="7" y2="0" stroke="rgba(0,0,0,0.22)" stroke-width="1"/>
+                            </pattern>
+                            <!-- Subtle grain on table surface -->
+                            <radialGradient id="tableFelt" cx="50%" cy="50%" r="55%">
+                                <stop offset="0%"   stop-color="#261A0E" stop-opacity="1"/>
+                                <stop offset="100%" stop-color="#160E06" stop-opacity="1"/>
+                            </radialGradient>
+                        </defs>
+
+                        <!-- ── TABLE SURFACE ── -->
+                        <rect x="182" y="140" width="396" height="210" rx="42" fill="url(#tableFelt)" stroke="rgba(212,114,26,0.18)" stroke-width="1.5"/>
+                        <rect x="188" y="146" width="384" height="198" rx="38" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="5"/>
+
+                        <!-- ── DRAW PILE (center-left on table, 3 face-down) ── -->
+                        <g>
+                            <!-- card 1 (bottom) -->
+                            <rect x="306" y="228" width="30" height="46" rx="3" fill="#A85A14" stroke="rgba(255,255,255,0.15)" stroke-width="0.5"/>
+                            <rect x="306" y="228" width="30" height="46" rx="3" fill="url(#cbHatch)"/>
+                            <!-- card 2 -->
+                            <rect x="303" y="225" width="30" height="46" rx="3" fill="#BF6618" stroke="rgba(255,255,255,0.2)" stroke-width="0.5"/>
+                            <rect x="303" y="225" width="30" height="46" rx="3" fill="url(#cbHatch)"/>
+                            <!-- card 3 (top) -->
+                            <rect x="300" y="222" width="30" height="46" rx="3" fill="#D4721A" stroke="rgba(255,255,255,0.3)" stroke-width="0.5"/>
+                            <rect x="300" y="222" width="30" height="46" rx="3" fill="url(#cbHatch)"/>
+                            <!-- small diamond logo mark -->
+                            <text x="315" y="249" text-anchor="middle" font-size="10" fill="rgba(255,255,255,0.25)" font-family="serif">◆</text>
+                            <text class="td-label" x="315" y="283" text-anchor="middle">DRAW PILE</text>
+                        </g>
+
+                        <!-- ── PAST PILE (center-right on table, 2 face-down + 1 face-up) ── -->
+                        <g>
+                            <!-- card 1 (bottom, face-down) -->
+                            <rect x="430" y="228" width="30" height="46" rx="3" fill="#A85A14" stroke="rgba(255,255,255,0.15)" stroke-width="0.5"/>
+                            <rect x="430" y="228" width="30" height="46" rx="3" fill="url(#cbHatch)"/>
+                            <!-- card 2 (face-down) -->
+                            <rect x="427" y="225" width="30" height="46" rx="3" fill="#BF6618" stroke="rgba(255,255,255,0.2)" stroke-width="0.5"/>
+                            <rect x="427" y="225" width="30" height="46" rx="3" fill="url(#cbHatch)"/>
+                            <!-- card 3 (top, face-up — QLD location card) -->
+                            <rect x="424" y="222" width="30" height="46" rx="3" fill="#EEE6D0" stroke="rgba(0,0,0,0.15)" stroke-width="0.5"/>
+                            <rect x="424" y="222" width="30" height="15" rx="3" fill="#1A5A30"/>
+                            <rect x="424" y="231" width="30" height="6"  fill="#1A5A30"/><!-- close header gap -->
+                            <text x="439" y="233" text-anchor="middle" font-size="7" fill="rgba(255,255,255,0.85)" font-family="'Barlow Condensed',sans-serif" font-weight="700">QLD</text>
+                            <text x="439" y="256" text-anchor="middle" font-size="6" fill="#888" font-family="'Barlow',sans-serif">— — —</text>
+                            <text class="td-label" x="439" y="283" text-anchor="middle">PAST PILE</text>
+                        </g>
+
+                        <!-- ─── PLAYER 1 (TOP) ─── -->
+                        <text class="td-plabel" x="380" y="22" text-anchor="middle">PLAYER 1</text>
+                        <!-- P1 Hand: 5 face-down cards, slight arc -->
+                        <g opacity="0.9">
+                            <rect x="316" y="46" width="30" height="46" rx="3" fill="#C8681A" stroke="rgba(255,255,255,0.22)" stroke-width="0.5"/>
+                            <rect x="316" y="46" width="30" height="46" rx="3" fill="url(#cbHatch)"/>
+                            <rect x="338" y="44" width="30" height="46" rx="3" fill="#CC6A1A" stroke="rgba(255,255,255,0.22)" stroke-width="0.5"/>
+                            <rect x="338" y="44" width="30" height="46" rx="3" fill="url(#cbHatch)"/>
+                            <rect x="360" y="43" width="30" height="46" rx="3" fill="#D4721A" stroke="rgba(255,255,255,0.3)" stroke-width="0.5"/>
+                            <rect x="360" y="43" width="30" height="46" rx="3" fill="url(#cbHatch)"/>
+                            <rect x="382" y="44" width="30" height="46" rx="3" fill="#CC6A1A" stroke="rgba(255,255,255,0.22)" stroke-width="0.5"/>
+                            <rect x="382" y="44" width="30" height="46" rx="3" fill="url(#cbHatch)"/>
+                            <rect x="404" y="46" width="30" height="46" rx="3" fill="#C8681A" stroke="rgba(255,255,255,0.22)" stroke-width="0.5"/>
+                            <rect x="404" y="46" width="30" height="46" rx="3" fill="url(#cbHatch)"/>
+                        </g>
+                        <text class="td-sublabel" x="380" y="100" text-anchor="middle">5-CARD HAND</text>
+                        <!-- P1 Trip: 4 face-up location cards (VIC, NSW, QLD, WA) -->
+                        <g>
+                            <!-- VIC teal -->
+                            <rect x="322" y="106" width="30" height="46" rx="3" fill="#EEE6D0" stroke="rgba(0,0,0,0.15)" stroke-width="0.5"/>
+                            <rect x="322" y="106" width="30" height="15" rx="3" fill="#0D2B32"/>
+                            <rect x="322" y="115" width="30" height="6"  fill="#0D2B32"/>
+                            <text x="337" y="117" text-anchor="middle" font-size="6.5" fill="rgba(255,255,255,0.8)" font-family="'Barlow Condensed',sans-serif" font-weight="700">VIC</text>
+                            <!-- NSW navy -->
+                            <rect x="346" y="106" width="30" height="46" rx="3" fill="#EEE6D0" stroke="rgba(0,0,0,0.15)" stroke-width="0.5"/>
+                            <rect x="346" y="106" width="30" height="15" rx="3" fill="#0C1828"/>
+                            <rect x="346" y="115" width="30" height="6"  fill="#0C1828"/>
+                            <text x="361" y="117" text-anchor="middle" font-size="6.5" fill="rgba(255,255,255,0.8)" font-family="'Barlow Condensed',sans-serif" font-weight="700">NSW</text>
+                            <!-- QLD green -->
+                            <rect x="370" y="106" width="30" height="46" rx="3" fill="#EEE6D0" stroke="rgba(0,0,0,0.15)" stroke-width="0.5"/>
+                            <rect x="370" y="106" width="30" height="15" rx="3" fill="#1A5A30"/>
+                            <rect x="370" y="115" width="30" height="6"  fill="#1A5A30"/>
+                            <text x="385" y="117" text-anchor="middle" font-size="6.5" fill="rgba(255,255,255,0.8)" font-family="'Barlow Condensed',sans-serif" font-weight="700">QLD</text>
+                            <!-- WA dusty rose -->
+                            <rect x="394" y="106" width="30" height="46" rx="3" fill="#EEE6D0" stroke="rgba(0,0,0,0.15)" stroke-width="0.5"/>
+                            <rect x="394" y="106" width="30" height="15" rx="3" fill="#6A2840"/>
+                            <rect x="394" y="115" width="30" height="6"  fill="#6A2840"/>
+                            <text x="409" y="117" text-anchor="middle" font-size="6.5" fill="rgba(255,255,255,0.8)" font-family="'Barlow Condensed',sans-serif" font-weight="700">WA</text>
+                        </g>
+                        <text class="td-sublabel" x="380" y="160" text-anchor="middle">ACTIVE TRIP  ▼</text>
+
+                        <!-- ─── PLAYER 2 (BOTTOM) ─── -->
+                        <text class="td-plabel" x="380" y="488" text-anchor="middle">PLAYER 2</text>
+                        <!-- P2 Trip: 3 face-up cards (TAS, NT, TAS) -->
+                        <g>
+                            <text class="td-sublabel" x="380" y="336" text-anchor="middle">▲  ACTIVE TRIP</text>
+                            <!-- TAS purple -->
+                            <rect x="336" y="342" width="30" height="46" rx="3" fill="#EEE6D0" stroke="rgba(0,0,0,0.15)" stroke-width="0.5"/>
+                            <rect x="336" y="342" width="30" height="15" rx="3" fill="#30206A"/>
+                            <rect x="336" y="351" width="30" height="6"  fill="#30206A"/>
+                            <text x="351" y="353" text-anchor="middle" font-size="6.5" fill="rgba(255,255,255,0.8)" font-family="'Barlow Condensed',sans-serif" font-weight="700">TAS</text>
+                            <!-- NT orange -->
+                            <rect x="360" y="342" width="30" height="46" rx="3" fill="#EEE6D0" stroke="rgba(0,0,0,0.15)" stroke-width="0.5"/>
+                            <rect x="360" y="342" width="30" height="15" rx="3" fill="#6A3A10"/>
+                            <rect x="360" y="351" width="30" height="6"  fill="#6A3A10"/>
+                            <text x="375" y="353" text-anchor="middle" font-size="6.5" fill="rgba(255,255,255,0.8)" font-family="'Barlow Condensed',sans-serif" font-weight="700">NT</text>
+                            <!-- VIC teal (3rd card) -->
+                            <rect x="384" y="342" width="30" height="46" rx="3" fill="#EEE6D0" stroke="rgba(0,0,0,0.15)" stroke-width="0.5"/>
+                            <rect x="384" y="342" width="30" height="15" rx="3" fill="#0D2B32"/>
+                            <rect x="384" y="351" width="30" height="6"  fill="#0D2B32"/>
+                            <text x="399" y="353" text-anchor="middle" font-size="6.5" fill="rgba(255,255,255,0.8)" font-family="'Barlow Condensed',sans-serif" font-weight="700">VIC</text>
+                        </g>
+                        <!-- P2 Hand: 5 face-down -->
+                        <g opacity="0.9">
+                            <rect x="316" y="398" width="30" height="46" rx="3" fill="#C8681A" stroke="rgba(255,255,255,0.22)" stroke-width="0.5"/>
+                            <rect x="316" y="398" width="30" height="46" rx="3" fill="url(#cbHatch)"/>
+                            <rect x="338" y="400" width="30" height="46" rx="3" fill="#CC6A1A" stroke="rgba(255,255,255,0.22)" stroke-width="0.5"/>
+                            <rect x="338" y="400" width="30" height="46" rx="3" fill="url(#cbHatch)"/>
+                            <rect x="360" y="401" width="30" height="46" rx="3" fill="#D4721A" stroke="rgba(255,255,255,0.3)" stroke-width="0.5"/>
+                            <rect x="360" y="401" width="30" height="46" rx="3" fill="url(#cbHatch)"/>
+                            <rect x="382" y="400" width="30" height="46" rx="3" fill="#CC6A1A" stroke="rgba(255,255,255,0.22)" stroke-width="0.5"/>
+                            <rect x="382" y="400" width="30" height="46" rx="3" fill="url(#cbHatch)"/>
+                            <rect x="404" y="398" width="30" height="46" rx="3" fill="#C8681A" stroke="rgba(255,255,255,0.22)" stroke-width="0.5"/>
+                            <rect x="404" y="398" width="30" height="46" rx="3" fill="url(#cbHatch)"/>
+                        </g>
+                        <text class="td-sublabel" x="380" y="456" text-anchor="middle">5-CARD HAND</text>
+
+                        <!-- ─── PLAYER 3 (LEFT) ─── Landscape cards (w=46, h=30) ── -->
+                        <text class="td-plabel" x="22" y="258" text-anchor="middle" transform="rotate(-90,22,258)">PLAYER 3</text>
+                        <!-- P3 Hand: 5 landscape face-down cards, vertical stack -->
+                        <g opacity="0.9">
+                            <rect x="56" y="194" width="46" height="30" rx="3" fill="#C8681A" stroke="rgba(255,255,255,0.22)" stroke-width="0.5"/>
+                            <rect x="56" y="194" width="46" height="30" rx="3" fill="url(#cbHatch)"/>
+                            <rect x="54" y="220" width="46" height="30" rx="3" fill="#CC6A1A" stroke="rgba(255,255,255,0.22)" stroke-width="0.5"/>
+                            <rect x="54" y="220" width="46" height="30" rx="3" fill="url(#cbHatch)"/>
+                            <rect x="53" y="246" width="46" height="30" rx="3" fill="#D4721A" stroke="rgba(255,255,255,0.3)" stroke-width="0.5"/>
+                            <rect x="53" y="246" width="46" height="30" rx="3" fill="url(#cbHatch)"/>
+                            <rect x="54" y="272" width="46" height="30" rx="3" fill="#CC6A1A" stroke="rgba(255,255,255,0.22)" stroke-width="0.5"/>
+                            <rect x="54" y="272" width="46" height="30" rx="3" fill="url(#cbHatch)"/>
+                            <rect x="56" y="298" width="46" height="30" rx="3" fill="#C8681A" stroke="rgba(255,255,255,0.22)" stroke-width="0.5"/>
+                            <rect x="56" y="298" width="46" height="30" rx="3" fill="url(#cbHatch)"/>
+                        </g>
+                        <text class="td-sublabel" x="116" y="267" text-anchor="middle" transform="rotate(-90,116,267)">5-CARD HAND</text>
+                        <!-- P3 Trip: 3 landscape face-up cards  -->
+                        <g>
+                            <!-- NSW navy -->
+                            <rect x="128" y="226" width="46" height="30" rx="3" fill="#EEE6D0" stroke="rgba(0,0,0,0.15)" stroke-width="0.5"/>
+                            <rect x="128" y="226" width="13" height="30" rx="3" fill="#0C1828"/>
+                            <rect x="135" y="226" width="6"  height="30" fill="#0C1828"/>
+                            <text x="132" y="245" text-anchor="middle" font-size="6.5" fill="rgba(255,255,255,0.8)" font-family="'Barlow Condensed',sans-serif" font-weight="700" transform="rotate(-90,132,245)">NSW</text>
+                            <!-- QLD green -->
+                            <rect x="128" y="252" width="46" height="30" rx="3" fill="#EEE6D0" stroke="rgba(0,0,0,0.15)" stroke-width="0.5"/>
+                            <rect x="128" y="252" width="13" height="30" rx="3" fill="#1A5A30"/>
+                            <rect x="135" y="252" width="6"  height="30" fill="#1A5A30"/>
+                            <text x="132" y="271" text-anchor="middle" font-size="6.5" fill="rgba(255,255,255,0.8)" font-family="'Barlow Condensed',sans-serif" font-weight="700" transform="rotate(-90,132,271)">QLD</text>
+                            <!-- WA dusty rose -->
+                            <rect x="128" y="278" width="46" height="30" rx="3" fill="#EEE6D0" stroke="rgba(0,0,0,0.15)" stroke-width="0.5"/>
+                            <rect x="128" y="278" width="13" height="30" rx="3" fill="#6A2840"/>
+                            <rect x="135" y="278" width="6"  height="30" fill="#6A2840"/>
+                            <text x="132" y="297" text-anchor="middle" font-size="6.5" fill="rgba(255,255,255,0.8)" font-family="'Barlow Condensed',sans-serif" font-weight="700" transform="rotate(-90,132,297)">WA</text>
+                        </g>
+                        <text class="td-sublabel" x="158" y="259" text-anchor="middle" transform="rotate(-90,158,259)">TRIP  ▶</text>
+
+                        <!-- ─── PLAYER 4 (RIGHT) ─── -->
+                        <text class="td-plabel" x="738" y="258" text-anchor="middle" transform="rotate(90,738,258)">PLAYER 4</text>
+                        <!-- P4 Hand: 5 landscape face-down cards -->
+                        <g opacity="0.9">
+                            <rect x="658" y="194" width="46" height="30" rx="3" fill="#C8681A" stroke="rgba(255,255,255,0.22)" stroke-width="0.5"/>
+                            <rect x="658" y="194" width="46" height="30" rx="3" fill="url(#cbHatch)"/>
+                            <rect x="660" y="220" width="46" height="30" rx="3" fill="#CC6A1A" stroke="rgba(255,255,255,0.22)" stroke-width="0.5"/>
+                            <rect x="660" y="220" width="46" height="30" rx="3" fill="url(#cbHatch)"/>
+                            <rect x="661" y="246" width="46" height="30" rx="3" fill="#D4721A" stroke="rgba(255,255,255,0.3)" stroke-width="0.5"/>
+                            <rect x="661" y="246" width="46" height="30" rx="3" fill="url(#cbHatch)"/>
+                            <rect x="660" y="272" width="46" height="30" rx="3" fill="#CC6A1A" stroke="rgba(255,255,255,0.22)" stroke-width="0.5"/>
+                            <rect x="660" y="272" width="46" height="30" rx="3" fill="url(#cbHatch)"/>
+                            <rect x="658" y="298" width="46" height="30" rx="3" fill="#C8681A" stroke="rgba(255,255,255,0.22)" stroke-width="0.5"/>
+                            <rect x="658" y="298" width="46" height="30" rx="3" fill="url(#cbHatch)"/>
+                        </g>
+                        <text class="td-sublabel" x="644" y="258" text-anchor="middle" transform="rotate(90,644,258)">5-CARD HAND</text>
+                        <!-- P4 Trip: 3 landscape face-up cards -->
+                        <g>
+                            <!-- VIC teal -->
+                            <rect x="586" y="226" width="46" height="30" rx="3" fill="#EEE6D0" stroke="rgba(0,0,0,0.15)" stroke-width="0.5"/>
+                            <rect x="619" y="226" width="13" height="30" rx="3" fill="#0D2B32"/>
+                            <rect x="619" y="226" width="6"  height="30" fill="#0D2B32"/>
+                            <text x="628" y="245" text-anchor="middle" font-size="6.5" fill="rgba(255,255,255,0.8)" font-family="'Barlow Condensed',sans-serif" font-weight="700" transform="rotate(90,628,245)">VIC</text>
+                            <!-- TAS purple -->
+                            <rect x="586" y="252" width="46" height="30" rx="3" fill="#EEE6D0" stroke="rgba(0,0,0,0.15)" stroke-width="0.5"/>
+                            <rect x="619" y="252" width="13" height="30" rx="3" fill="#30206A"/>
+                            <rect x="619" y="252" width="6"  height="30" fill="#30206A"/>
+                            <text x="628" y="271" text-anchor="middle" font-size="6.5" fill="rgba(255,255,255,0.8)" font-family="'Barlow Condensed',sans-serif" font-weight="700" transform="rotate(90,628,271)">TAS</text>
+                            <!-- NT orange -->
+                            <rect x="586" y="278" width="46" height="30" rx="3" fill="#EEE6D0" stroke="rgba(0,0,0,0.15)" stroke-width="0.5"/>
+                            <rect x="619" y="278" width="13" height="30" rx="3" fill="#6A3A10"/>
+                            <rect x="619" y="278" width="6"  height="30" fill="#6A3A10"/>
+                            <text x="628" y="297" text-anchor="middle" font-size="6.5" fill="rgba(255,255,255,0.8)" font-family="'Barlow Condensed',sans-serif" font-weight="700" transform="rotate(90,628,297)">NT</text>
+                        </g>
+                        <text class="td-sublabel" x="602" y="258" text-anchor="middle" transform="rotate(90,602,258)">◀  TRIP</text>
+
+                        <!-- ── LEGEND (bottom) ── -->
+                        <g transform="translate(196, 462)">
+                            <rect x="0" y="0" width="16" height="11" rx="2" fill="#D4721A"/>
+                            <rect x="0" y="0" width="16" height="11" rx="2" fill="url(#cbHatch)"/>
+                            <text class="td-legend-text" x="20" y="9">Face-down (hand cards &amp; draw pile)</text>
+                            <rect x="190" y="0" width="16" height="11" rx="2" fill="#EEE6D0" stroke="rgba(0,0,0,0.15)" stroke-width="0.5"/>
+                            <rect x="190" y="0" width="6"  height="11" rx="2" fill="#1A5A30"/>
+                            <text class="td-legend-text" x="210" y="9">Face-up (active trip &amp; past pile top)</text>
+                        </g>
+                    </svg>
+                    <div class="step">
+                        <div class="step-num">5</div>
+                        <div class="step-body">
+                            <strong>Decide First Player</strong>
+                            <p>The player who most recently travelled in real life goes first.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-props">
+            <img src="Cards_Final/NTE02.png" alt="Darwin card" class="card-prop tilt-r">
+        </div>
+    </div>
+</section>
+
+
+<!-- ─────────────────── SECTION: KEY CONCEPTS — edit below ─────────────────── -->
+<section id="key-concepts" class="rule-section bg-qld" data-sn="04">
+    <div class="section-inner">
+        <div class="card-panel">
+            <div class="cp-header">
+                <p class="cp-label">Core Rules</p>
+                <p class="cp-title">Key Concepts</p>
+            </div>
+            <div class="cp-body">
+                <h3>Trips</h3>
+                <p>A trip is the sequence of location cards played face-up in front of you. You may only have <strong>one active trip at a time</strong>. A trip begins when you play your first location card, and ends when you declare "Back" to bank your points.</p>
+
+                <h3>State Rule</h3>
+                <p>You may play <strong>only one location per state per trip</strong>, unless a card explicitly says otherwise.</p>
+                <div class="callout">
+                    <strong>ACT Wildcard:</strong> Canberra (ACT) counts as a wildcard state and may be used as one of the six states required for the Perfectionist Bonus.
+                </div>
+
+                <h3>Visibility</h3>
+                <p>All trips are <strong>public and visible to all players</strong>. The top card of each trip represents that player's current location and is the valid target for card effects. The Past pile is shared, but only its top card is visible.</p>
+
+                <!-- ─── Compact pile reminder diagram ─── -->
+                <div class="piles-diagram" style="gap:28px; margin:16px 0 4px;">
+                    <div class="pile-group">
+                        <div class="pile-stack" style="width:82px; height:126px;">
+                            <img src="Cards_Final/000 - CARD_BACK.png" class="ps-card ps-bot2" style="width:76px;" alt="card back">
+                            <img src="Cards_Final/000 - CARD_BACK.png" class="ps-card ps-bot1" style="width:76px;" alt="card back">
+                            <img src="Cards_Final/000 - CARD_BACK.png" class="ps-card ps-top"  style="width:76px;" alt="card back">
+                        </div>
+                        <div class="pile-label" style="font-size:11px;">Draw Pile</div>
+                        <div class="pile-desc" style="font-size:10px;">Hidden</div>
+                    </div>
+                    <div class="pile-divider" style="font-size:17px; padding-bottom:30px;">·</div>
+                    <div class="pile-group">
+                        <div class="pile-stack" style="width:82px; height:126px;">
+                            <img src="Cards_Final/000 - CARD_BACK.png" class="ps-card ps-bot2" style="width:76px;" alt="card back">
+                            <img src="Cards_Final/000 - CARD_BACK.png" class="ps-card ps-bot1" style="width:76px;" alt="card back">
+                            <img src="Cards_Final/NTE02.png"           class="ps-card ps-top"  style="width:76px;" alt="Darwin card — face up">
+                        </div>
+                        <div class="pile-label" style="font-size:11px;">Past Pile</div>
+                        <div class="pile-desc" style="font-size:10px;">Top card visible</div>
+                    </div>
+                </div>
+
+                <h3>Removing Cards</h3>
+                <p>When a card is removed from an active trip by an effect, it goes directly to the Past pile face-up.</p>
+            </div>
+        </div>
+        <div class="card-props">
+            <img src="Cards_Final/ACT05.png" alt="ACT card" class="card-prop tilt-l">
+            <img src="Cards_Final/VIC02.png" alt="Melbourne card" class="card-prop tilt-r">
+        </div>
+    </div>
+</section>
+
+
+<!-- ─────────────────── SECTION: TURN STRUCTURE — edit below ─────────────────── -->
+<section id="turn-structure" class="rule-section bg-vic" data-sn="05">
+    <div class="section-inner">
+        <div class="card-panel">
+            <div class="cp-header">
+                <p class="cp-label">How To Play</p>
+                <p class="cp-title">Turn Structure</p>
+            </div>
+            <div class="cp-body">
+                <div class="golden-rule">
+                    <span class="gr-main">★ &nbsp;The Golden Rule &nbsp;★</span>
+                    <span class="gr-sub">On your turn, you may play <em>one card only</em>, unless a card explicitly allows you to play more.</span>
+                </div>
+
+                <p>At the <strong>start of your turn, before drawing</strong>, you may declare <strong>"Back"</strong> to bank your active trip — see <a href="#banking" style="color:var(--orange);font-weight:700">Banking a Trip</a>. Otherwise, your turn proceeds:</p>
+
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-num">1</div>
+                        <div class="step-body">
+                            <strong>Draw</strong>
+                            <p>Draw 1 card from the draw pile. You may temporarily hold up to 6 cards during your turn.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">2</div>
+                        <div class="step-body">
+                            <strong>Play or Discard</strong>
+                            <p>Play one card (Location, Bonus, or Event) to a valid target — <em>or</em> discard one card to the Past pile. You may discard even if you could legally play.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">3</div>
+                        <div class="step-body">
+                            <strong>End Turn</strong>
+                            <p>Your turn must end with exactly 5 cards in hand.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="callout">
+                    <strong>Strategy tip:</strong> Discarding is always legal — use it to cycle unwanted cards or avoid starting a trip you're not ready to commit to.
+                </div>
+            </div>
+        </div>
+        <div class="card-props">
+            <img src="Cards_Final/QLD02.png" alt="Sunshine Coast — Out of Office" class="card-prop tilt-r">
+        </div>
+    </div>
+</section>
+
+
+<!-- ─────────────────── SECTION: PLAYING CARDS — edit below ─────────────────── -->
+<section id="playing-cards" class="rule-section bg-nt" data-sn="06">
+    <div class="section-inner">
+        <div class="card-panel">
+            <div class="cp-header">
+                <p class="cp-label">Card Types</p>
+                <p class="cp-title">Playing Cards</p>
+            </div>
+            <div class="cp-body">
+                <p>There are three types of playable cards. Select a type below for rules and an example from the deck.</p>
+
+                <div class="card-tabs">
+                    <button class="ctab active" data-tab="loc">📍 Location</button>
+                    <button class="ctab" data-tab="bon">⭐ Bonus</button>
+                    <button class="ctab" data-tab="evt">⚡ Event</button>
+                </div>
+
+                <!-- ── Location Tab ── edit text below ── -->
+                <div class="ctab-content active" id="tab-loc">
+                    <p>Location cards represent the cities, beaches, and natural wonders of Australia. They are the foundation of every trip.</p>
+                    <ul>
+                        <li>Play locations only on <strong>your own active trip</strong>.</li>
+                        <li>Only <strong>one location per turn</strong>, unless a card allows otherwise.</li>
+                        <li>Each location must be from a <strong>different state</strong> to any other location on your trip, unless an Event Card says otherwise.</li>
+                    </ul>
+                    <div class="callout">
+                        <strong>Example — Melbourne / Naarm:</strong> Coffee Buzz reads: <em>"After playing this card, immediately take another full turn (draw, then play or discard, and end with 5 cards in hand)."</em> You play Melbourne (VIC, 2 pts) — the effect fires and you immediately take a second turn, playing Sydney Harbour (NSW, 2 pts).
+                    </div>
+                </div>
+
+                <!-- ── Bonus Tab ── edit text below ── -->
+                <div class="ctab-content" id="tab-bon">
+                    <p>Bonus cards double the point value of a specific location. They score only when the trip is banked.</p>
+                    <ul>
+                        <li>Play bonus cards <strong>only on top of a location with the matching bonus icon</strong>.</li>
+                        <li>A location may only have <strong>one bonus card</strong> attached, unless a card says otherwise.</li>
+                        <li>Bonus cards are <strong>locked in</strong> until the trip is banked or the card is removed by an effect.</li>
+                    </ul>
+                    <div class="bonus-grid">
+                        <!-- To add a bonus category: copy a .bonus-tile block -->
+                        <div class="bonus-tile">
+                            <div class="bt-name">🏔 Epic Landscapes</div>
+                            <p>Dramatic scenery, coastlines, mountains, geological features.</p>
+                        </div>
+                        <div class="bonus-tile">
+                            <div class="bt-name">🎨 History &amp; Culture</div>
+                            <p>Cultural landmarks, galleries, museums, music, architecture.</p>
+                        </div>
+                        <div class="bonus-tile">
+                            <div class="bt-name">🦘 Wild Encounters</div>
+                            <p>Wildlife and natural ecosystems as the defining experience.</p>
+                        </div>
+                        <div class="bonus-tile">
+                            <div class="bt-name">🏜 Outback Adventures</div>
+                            <p>Remote, rugged locations tied to exploration and endurance.</p>
+                        </div>
+                    </div>
+                    <div class="callout">
+                        <strong>Example — Epic Landscapes:</strong> <em>"Play this card on your pile to score the same points as your last played location. (Can only be played if the last card has the same symbol.)"</em> Your most recent location had an Epic Landscapes icon — you play the bonus card and effectively double that location's score.
+                    </div>
+                </div>
+
+                <!-- ── Event Tab ── edit text below ── -->
+                <div class="ctab-content" id="tab-evt">
+                    <p>Event cards bring disruption and interaction. Three types:</p>
+                    <ul>
+                        <li><strong>Good Luck</strong> — green cards that buff your own trip or give you an advantage.</li>
+                        <li><strong>Bad Luck</strong> — red cards targeting opponents' active trips.</li>
+                        <li><strong>Nah Mate</strong> — counter cards played in response to a Bad Luck event targeting you, cancelling it completely.</li>
+                    </ul>
+                    <ul>
+                        <li>Event cards may target <strong>any active trip</strong>, including your own.</li>
+                        <li><strong>Banked trips and cards in hand are never valid targets.</strong></li>
+                        <li>Once resolved, event cards go to the Past pile — unless the card states otherwise.</li>
+                        <li>Cards marked to <strong>remain on a trip</strong> stay until the trip is banked or ended.</li>
+                        <li>Some cards score points only if their <strong>condition is met</strong> when the trip is banked.</li>
+                    </ul>
+                    <div class="callout">
+                        <strong>Example — Emergency Exit (Bad Luck):</strong> <em>"Play this card to send another player home immediately. They collect all of the points accumulated but no Bonus, and start a new trip on their next turn."</em> Your opponent has an impressive trip built up — you play Emergency Exit. They bank now without any bonus card multipliers.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="card-props" id="card-prop-playing">
+            <!-- These images swap when tabs change (see script below) -->
+
+            <!-- Location tab: single card -->
+            <img src="Cards_Final/VIC02.png" alt="Melbourne location card" class="card-prop tilt-r" id="prop-loc">
+
+            <!-- Bonus tab: all 4 bonus types in a 2×2 grid -->
+            <!-- To swap a bonus example: change the src on the relevant img -->
+            <div id="prop-bon" class="card-prop-grid" style="display:none">
+                <img src="Cards_Final/EPL01.png" alt="Epic Landscapes bonus">
+                <img src="Cards_Final/HNC01.png" alt="History & Culture bonus">
+                <img src="Cards_Final/WEN01.png" alt="Wild Encounters bonus">
+                <img src="Cards_Final/OUA01.png" alt="Outback Adventures bonus">
+            </div>
+
+            <!-- Event tab: Good Luck / Thrill Seeker / Bad Luck (Emergency Exit) stacked fan -->
+            <!-- To add/change cards: update the src values below -->
+            <div id="prop-evt" class="card-prop-fan3" style="display:none">
+                <img src="Cards_Final/EVN01.png" alt="Good Luck event card">
+                <img src="Cards_Final/EVN14.png" alt="Thrill Seeker event card">
+                <img src="Cards_Final/EVN20.png" alt="Emergency Exit — Bad Luck event card">
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ─────────────────── SECTION: BANKING A TRIP — edit below ─────────────────── -->
+<section id="banking" class="rule-section bg-wa" data-sn="07">
+    <div class="section-inner">
+        <div class="card-panel">
+            <div class="cp-header orange">
+                <p class="cp-label">Scoring Your Trip</p>
+                <p class="cp-title">Banking a Trip — "Back"</p>
+            </div>
+            <div class="cp-body">
+                <p>At the <strong>start of your turn, before drawing a card</strong>, you may declare:</p>
+                <div class="golden-rule">
+                    <span class="gr-main">"Back."</span>
+                </div>
+
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-num">1</div>
+                        <div class="step-body">
+                            <strong>Count Location Points</strong>
+                            <p>Total the printed point values of all location cards on your active trip.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">2</div>
+                        <div class="step-body">
+                            <strong>Apply Bonus Card Multipliers</strong>
+                            <p>For each location with an attached bonus card, double that location's point value.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">3</div>
+                        <div class="step-body">
+                            <strong>Apply Trip Bonuses</strong>
+                            <p>Add any qualifying trip bonuses — see <a href="#trip-bonuses" style="color:var(--orange);font-weight:700">Trip Bonuses</a>.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">4</div>
+                        <div class="step-body">
+                            <strong>Deduct Penalties</strong>
+                            <p>Subtract any penalty points from event cards currently on your trip.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">5</div>
+                        <div class="step-body">
+                            <strong>Record Your Score</strong>
+                            <p>Add the final total to your cumulative score and note it down.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-num">6</div>
+                        <div class="step-body">
+                            <strong>Move Cards to Past Pile</strong>
+                            <p>The entire trip — locations, bonuses, and events — moves to the shared Past pile.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ─── TRIP FAN — 8-card example: 6 states + 2 bonus cards ─── -->
+                <!-- Cards listed left=back (first played) → right=front (most recent) -->
+                <!-- Change src paths to use different example cards -->
+                <div class="trip-fan-wrap">
+                    <div class="trip-fan" style="width:324px">
+                        <!-- Card 1: VIC02 — first played, at back of pile -->
+                        <div class="tfc" style="left:0px; z-index:1">
+                            <img src="Cards_Final/VIC02.png" alt="Melbourne — VIC">
+                            <div class="tfc-label"><span class="tv">2</span>pts · VIC</div>
+                        </div>
+                        <!-- Card 2: EPL01 — Epic Landscapes bonus on VIC (doubles to 4pts) -->
+                        <div class="tfc" style="left:32px; z-index:2">
+                            <img src="Cards_Final/EPL01.png" alt="Epic Landscapes bonus">
+                            <div class="tfc-label"><span class="tb">×2</span> VIC→<span class="tv">4</span></div>
+                        </div>
+                        <!-- Card 3: NSW02 — Sydney -->
+                        <div class="tfc" style="left:64px; z-index:3">
+                            <img src="Cards_Final/NSW02.png" alt="Sydney — NSW">
+                            <div class="tfc-label"><span class="tv">2</span>pts · NSW</div>
+                        </div>
+                        <!-- Card 4: QLD02 — Sunshine Coast -->
+                        <div class="tfc" style="left:96px; z-index:4">
+                            <img src="Cards_Final/QLD02.png" alt="Sunshine Coast — QLD">
+                            <div class="tfc-label"><span class="tv">2</span>pts · QLD</div>
+                        </div>
+                        <!-- Card 5: WEN01 — Wild Encounters bonus on QLD (doubles to 4pts) -->
+                        <div class="tfc" style="left:128px; z-index:5">
+                            <img src="Cards_Final/WEN01.png" alt="Wild Encounters bonus">
+                            <div class="tfc-label"><span class="tb">×2</span> QLD→<span class="tv">4</span></div>
+                        </div>
+                        <!-- Card 6: TAS02 — Hobart -->
+                        <div class="tfc" style="left:160px; z-index:6">
+                            <img src="Cards_Final/TAS02.png" alt="Hobart — TAS">
+                            <div class="tfc-label"><span class="tv">2</span>pts · TAS</div>
+                        </div>
+                        <!-- Card 7: WAU02 — Perth -->
+                        <div class="tfc" style="left:192px; z-index:7">
+                            <img src="Cards_Final/WAU02.png" alt="Perth — WA">
+                            <div class="tfc-label"><span class="tv">2</span>pts · WA</div>
+                        </div>
+                        <!-- Card 8: NTE02 — Darwin, front of pile, fully visible -->
+                        <div class="tfc" style="left:224px; z-index:8">
+                            <img src="Cards_Final/NTE02.png" alt="Darwin — NT">
+                            <div class="tfc-label"><span class="tv">2</span>pts · NT</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Scoring breakdown -->
+                <div class="trip-score-total">
+                    <div class="tst-line">
+                        <strong>Locations:</strong> VIC (×2 = 4) + NSW (2) + QLD (×2 = 4) + TAS (2) + WA (2) + NT (2) = <strong>16 pts</strong>
+                    </div>
+                    <div class="tst-line"><span class="tst-bonus">+ Perfectionist Bonus</span> — all 6 states covered = <strong>+20 pts</strong></div>
+                    <div class="tst-grand">36 pts &nbsp;<span>banked this trip</span></div>
+                </div>
+
+                <div class="callout">
+                    <strong>Important:</strong> Only cards on your active trip are scored. Cards in hand are never scored. Once banked, points are <strong>safe and cannot be affected</strong> by other players or events.
+                </div>
+            </div>
+        </div>
+        <div class="card-props">
+            <img src="Cards_Final/EVN14.png" alt="Thrill Seeker event card" class="card-prop tilt-l">
+        </div>
+    </div>
+</section>
+
+
+<!-- ─────────────────── SECTION: TRIP BONUSES — edit below ─────────────────── -->
+<section id="trip-bonuses" class="rule-section bg-back" data-sn="08">
+    <div class="section-inner">
+        <div class="card-panel">
+            <div class="cp-header dark">
+                <p class="cp-label">Score More</p>
+                <p class="cp-title">Trip Bonuses</p>
+            </div>
+            <div class="cp-body">
+                <p>Trip bonuses are scored automatically when you bank a qualifying trip. Check your trip against these conditions before finalising your total.</p>
+
+                <!-- To add a trip bonus: copy a .trip-bonus block -->
+                <div class="trip-bonus">
+                    <div class="tb-pts">
+                        <span class="pts-num">+20</span>
+                        <span class="pts-label">Points</span>
+                    </div>
+                    <div class="tb-info">
+                        <div class="tb-name">🗺 Perfectionist Bonus</div>
+                        <p>Your trip includes locations from <strong style="color:rgba(255,255,255,0.9)">six different states</strong>. ACT (Canberra) counts as a wildcard and may be one of the six. A reward for the most ambitious travellers.</p>
+                    </div>
+                </div>
+
+                <div class="trip-bonus">
+                    <div class="tb-pts">
+                        <span class="pts-num">+5</span>
+                        <span class="pts-label">Points</span>
+                    </div>
+                    <div class="tb-info">
+                        <div class="tb-name">🏠 Home Sick Bonus</div>
+                        <p>Awarded to the <strong style="color:rgba(255,255,255,0.9)">first player to bank a trip</strong> in the game, provided at least one location was played. Only one player can earn this per game.</p>
+                    </div>
+                </div>
+
+                <div class="callout">
+                    <strong>Strategy:</strong> Banking early claims the Home Sick Bonus (+5) but risks missing the Perfectionist Bonus (+20). Weigh the reward against how vulnerable your trip is to disruption.
+                </div>
+            </div>
+        </div>
+        <div class="card-props">
+            <img src="Cards_Final/WAU02.png" alt="WA location card" class="card-prop tilt-r">
+        </div>
+    </div>
+</section>
+
+
+<!-- ─────────────────── SECTION: END OF GAME — edit below ─────────────────── -->
+<section id="end-of-game" class="rule-section bg-tas" data-sn="09">
+    <div class="section-inner">
+        <div class="card-panel">
+            <div class="cp-header">
+                <p class="cp-label">Final Round</p>
+                <p class="cp-title">End of Game</p>
+            </div>
+            <div class="cp-body">
+                <p>The game ends <strong>immediately when the last card is drawn</strong> from the draw pile. The player who draws the final card completes their turn as normal, then distributes One Way Flight Tickets.</p>
+
+                <h3>One Way Flights</h3>
+                <p>That player receives a number of One Way Flights equal to <strong>one fewer than the number of players</strong> (e.g. 3 flights in a 4-player game). They assign one to each chosen player immediately.</p>
+                <ul>
+                    <li>Each player who receives a ticket <strong>must immediately bank</strong> their active trip.</li>
+                    <li>The one player who <strong>does not receive a ticket</strong> cannot bank — their active trip scores 0 points.</li>
+                </ul>
+
+                <h3>Final Scoring</h3>
+                <p>Cards in hand do not score. Each player totals all points from their banked trips. The highest total wins.</p>
+
+                <h3>Tiebreakers</h3>
+                <ol>
+                    <li>The tied player with the <strong>highest-scoring single trip</strong> wins.</li>
+                    <li>If still tied: the player with the <strong>most banked trips</strong> wins.</li>
+                    <li>If still tied: the player with the <strong>fewest points in hand</strong> at game end wins.</li>
+                </ol>
+            </div>
+        </div>
+        <div class="card-props">
+            <img src="Cards_Final/EVN20.png" alt="Emergency Exit" class="card-prop tilt-r">
+        </div>
+    </div>
+</section>
+
+
+<!-- ─────────────────── SECTION: ADVENTURE MODE — edit below ─────────────────── -->
+<section id="adventure-mode" class="rule-section bg-nt" data-sn="10">
+    <div class="section-inner">
+        <div class="card-panel">
+            <div class="cp-header orange">
+                <p class="cp-label">2 Players Only</p>
+                <p class="cp-title">Adventure Mode</p>
+            </div>
+            <div class="cp-body">
+                <p>A shorter, more strategic variant for two players. The chaos of events and bonus doubling is stripped away — the focus shifts entirely to careful planning, state selection, and risk management.</p>
+
+                <h3>What Changes</h3>
+                <ul>
+                    <li><strong>Event cards are removed</strong> from the deck before shuffling.</li>
+                    <li><strong>Bonus cards are removed</strong> from the deck before shuffling.</li>
+                    <li><strong>Location card effects no longer apply.</strong></li>
+                    <li>Players may start each trip by playing <strong>Investment Cards</strong> to multiply the point value of one chosen state — at a small upfront cost.</li>
+                </ul>
+
+                <h3>What Stays the Same</h3>
+                <p>Trips are built as normal, the State Rule applies, and players still declare "Back" to bank. The push-your-luck core remains — just without the disruption.</p>
+
+                <div class="callout">
+                    <strong>Best for:</strong> Players who want a quicker, quieter, highly strategic experience focused on deliberate planning over player interaction.
+                </div>
+            </div>
+        </div>
+        <div class="card-props">
+            <img src="Cards_Final/TAS02.png" alt="TAS location card" class="card-prop tilt-l">
+        </div>
+    </div>
+</section>
+
+
+<!-- ─────────────────── SECTION: FAQ — edit below ─────────────────── -->
+<section id="faq" class="rule-section bg-vic" data-sn="FAQ">
+    <div class="section-inner">
+        <div class="card-panel">
+            <div class="cp-header dark">
+                <p class="cp-label">Common Questions</p>
+                <p class="cp-title">FAQ</p>
+            </div>
+            <div class="cp-body">
+                <p style="color:#666;font-size:14px">The most common questions from the table — click to expand.</p>
+
+                <div class="faq-list">
+                    <!-- To add an FAQ: copy a .faq-item block and edit the text -->
+
+                    <div class="faq-item">
+                        <button class="faq-q">
+                            <span class="faq-q-text">Can I play a card and then declare "Back" on the same turn?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-a">No. "Back" must be declared at the <strong>start of your turn, before drawing</strong>. You cannot play cards and then bank in the same turn — it's a before-or-after choice.</div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-q">
+                            <span class="faq-q-text">Does ACT count as a state for the Perfectionist Bonus?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-a">Yes. ACT (Canberra) counts as a wildcard state and may be used as one of the six states required to earn the +20 Perfectionist Bonus.</div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-q">
+                            <span class="faq-q-text">Can I have more than one active trip at the same time?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-a">No. You may only have <strong>one active trip at a time</strong>. You must bank your current trip before beginning a new one.</div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-q">
+                            <span class="faq-q-text">What happens to event cards on my trip when I bank it?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-a">All event cards on your trip — including any staying in play — go to the Past pile when you bank. Score any conditional event cards based on whether their condition was met at time of banking.</div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-q">
+                            <span class="faq-q-text">Can I target my own trip with an event card?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-a">Yes. Event cards may target <strong>any active trip, including your own</strong>. Good Luck events are often designed specifically to buff your own trip.</div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-q">
+                            <span class="faq-q-text">What if I can't legally play any card?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-a">You must discard. Discarding is always a legal action regardless of what's in your hand. It's also a valid strategic choice to cycle through unwanted cards.</div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-q">
+                            <span class="faq-q-text">Can a banked trip be targeted by event cards?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-a">No. Banked trips and cards in hand are <strong>never valid targets</strong>. Only active trips may be affected. Once banked, your points are permanently safe.</div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-q">
+                            <span class="faq-q-text">What happens if the game ends and I don't get a One Way Flight?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-a">Your active trip cannot be banked and scores <strong>0 points</strong>. The player who drew the last card chooses who to send home — being on their good side helps.</div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-q">
+                            <span class="faq-q-text">Can the player who draws the last card give themselves a One Way Flight?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-a">No. That player distributes flights to <strong>other players only</strong>. They receive no ticket themselves — their own active trip is subject to the same end-of-game rules as everyone else's.</div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="card-props">
+            <img src="Cards_Final/000 - CARD_BACK.png" alt="Card back" class="card-prop tilt-r" style="width:145px">
+        </div>
+    </div>
+</section>
+
+    <!-- ─────────────────── FOOTER ─────────────────── -->
+    <footer id="footer">
+        <!-- Logo 2 (white) is ideal on dark backgrounds -->
+        <img src="2.png" alt="Out & Back" class="footer-logo">
+        <div class="footer-divider"></div>
+        <p class="footer-line">Out and Back Game &nbsp;·&nbsp; First Edition</p>
+        <p class="footer-line" style="opacity:0.6">outandbackgame.com</p>
+    </footer>
+
+</main><!-- end #content -->
+
+<script>
+    // ── SCROLL PROGRESS BAR ──
+    const progressFill = document.getElementById('progress-fill');
+    const updateProgress = () => {
+        const scrolled = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
+        progressFill.style.width = (Math.min(scrolled, 1) * 100) + '%';
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+
+    // ── ENTRANCE ANIMATIONS ──
+    const animObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                animObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.card-panel, .card-props').forEach(el => animObserver.observe(el));
+
+    // ── FAQ ACCORDION (CSS-driven height, JS toggles class) ──
+    document.querySelectorAll('.faq-q').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const item = btn.closest('.faq-item');
+            const wasOpen = item.classList.contains('open');
+            document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+            if (!wasOpen) item.classList.add('open');
+        });
+    });
+
+    // ── CARD TYPE TABS (fade in + swap card prop) ──
+    const propMap = { loc: 'prop-loc', bon: 'prop-bon', evt: 'prop-evt' };
+
+    document.querySelectorAll('.ctab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            const id = tab.dataset.tab;
+            document.querySelectorAll('.ctab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.ctab-content').forEach(c => {
+                c.classList.remove('active', 'fade-in');
+            });
+            tab.classList.add('active');
+            const newContent = document.getElementById('tab-' + id);
+            newContent.classList.add('active');
+            // Trigger reflow then add fade-in
+            void newContent.offsetWidth;
+            newContent.classList.add('fade-in');
+            // Swap prop image with a cross-fade
+            Object.values(propMap).forEach(pid => {
+                const el = document.getElementById(pid);
+                if (el) { el.style.opacity = '0'; el.style.transition = 'opacity 0.2s'; }
+            });
+            const activeProp = document.getElementById(propMap[id]);
+            if (activeProp) {
+                Object.values(propMap).forEach(pid => {
+                    const el = document.getElementById(pid);
+                    if (el) el.style.display = 'none';
+                });
+                // Use 'grid' for the bonus card grid, 'block' for everything else
+                activeProp.style.display = activeProp.classList.contains('card-prop-grid') ? 'grid' : 'block';
+                activeProp.style.opacity = '0';
+                requestAnimationFrame(() => {
+                    activeProp.style.opacity = '1';
+                    activeProp.style.transition = 'opacity 0.3s ease';
+                });
+            }
+        });
+    });
+
+    // ── ACTIVE NAV LINK via IntersectionObserver ──
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    const navObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const id = entry.target.getAttribute('id');
+                navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
+            }
+        });
+    }, { rootMargin: '-25% 0px -65% 0px' });
+
+    sections.forEach(s => navObserver.observe(s));
+
+    // ── MOBILE SIDEBAR ──
+    const sidebar  = document.getElementById('sidebar');
+    const overlay  = document.getElementById('mob-overlay');
+    const mobBtn   = document.getElementById('mob-btn');
+
+    const openSidebar  = () => { sidebar.classList.add('open'); overlay.classList.add('visible'); mobBtn.textContent = '✕'; };
+    const closeSidebar = () => { sidebar.classList.remove('open'); overlay.classList.remove('visible'); mobBtn.textContent = '☰'; };
+
+    mobBtn.addEventListener('click', () => sidebar.classList.contains('open') ? closeSidebar() : openSidebar());
+    overlay.addEventListener('click', closeSidebar);
+    navLinks.forEach(l => l.addEventListener('click', () => { if (window.innerWidth <= 980) closeSidebar(); }));
+</script>
+
+</body>
+</html>
